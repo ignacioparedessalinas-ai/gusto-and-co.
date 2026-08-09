@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gusto & Co. | Catering para Eventos</title>
+    <!-- Fuentes Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --gold: #C2A649;
+            --gold-dark: #A48934;
+            --olive: #8A9254;
+            --espresso: #2C1E18;
+            --espresso-light: #4A3A32;
+            --cream-bg: #FAF8F5;
+            --white: #FFFFFF;
+            --border-color: #EAE6DF;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--cream-bg);
+            color: var(--espresso);
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+        }
+
+        /* Header & Logo */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.04);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 1.2rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand-logo {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            text-decoration: none;
+        }
+
+        .logo-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--espresso);
+            line-height: 1;
+        }
+
+        .logo-title span {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .logo-subtitle {
+            font-size: 0.65rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--espresso);
+            font-weight: 600;
+            margin-top: 4px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--espresso);
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(44, 30, 24, 0.65), rgba(44, 30, 24, 0.65)), 
+                        url('https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1500&q=80') center/cover no-repeat;
+            color: var(--white);
+            text-align: center;
+            padding: 6rem 1.5rem;
+        }
+
+        .hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.2rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            max-width: 650px;
+            margin: 0 auto 2rem auto;
+            font-weight: 300;
+        }
+
+        .btn-main {
+            display: inline-block;
+            background-color: var(--gold);
+            color: var(--white);
+            padding: 0.9rem 2.2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            box-shadow: 0 4px 12px rgba(194, 166, 73, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .btn-main:hover {
+            background-color: var(--gold-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Sección Quiénes Somos */
+        .about-section {
+            max-width: 900px;
+            margin: 4rem auto;
+            padding: 0 1.5rem;
+            text-align: center;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            color: var(--espresso);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 2px;
+            background-color: var(--gold);
+            margin: 0.5rem auto 0 auto;
+        }
+
+        .about-section p {
+            color: var(--espresso-light);
+            font-size: 1.05rem;
+            margin-bottom: 1.2rem;
+            font-weight: 300;
+        }
+
+        /* Sección Productos y Servicios */
+        .products-section {
+            background-color: var(--white);
+            padding: 4rem 1.5rem;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .products-container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2.5rem;
+        }
+
+        .product-card {
+            background-color: var(--cream-bg);
+            padding: 2.5rem 2rem;
+            border-radius: 8px;
+            border-top: 3px solid var(--gold);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+        }
+
+        .product-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: var(--espresso);
+            margin-bottom: 1rem;
+        }
+
+        .product-list {
+            list-style: none;
+            text-align: left;
+        }
+
+        .product-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px dashed #E0D9CE;
+            color: var(--espresso-light);
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .product-list li:last-child {
+            border-bottom: none;
+        }
+
+        .product-list li::before {
+            content: '•';
+            color: var(--gold);
+            font-weight: bold;
+            font-size: 1.3rem;
+            margin-right: 0.8rem;
+        }
+
+        /* Info Section (Condiciones) */
+        .info-section {
+            max-width: 1100px;
+            margin: 4rem auto;
+            padding: 0 1.5rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .info-card {
+            background-color: var(--white);
+            padding: 2.5rem 2rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+            border-bottom: 3px solid var(--gold);
+        }
+
+        .info-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            color: var(--espresso);
+        }
+
+        .info-card p {
+            color: var(--espresso-light);
+            font-size: 0.95rem;
+        }
+
+        /* Formulario de Cotización */
+        .form-container {
+            max-width: 700px;
+            margin: 4rem auto;
+            background: var(--white);
+            padding: 3rem 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+            border: 1px solid var(--border-color);
+        }
+
+        .form-container h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.4rem;
+            text-align: center;
+            color: var(--espresso);
+            margin-bottom: 0.3rem;
+        }
+
+        .form-container p.subtitle {
+            text-align: center;
+            color: var(--espresso-light);
+            margin-bottom: 2.5rem;
+            font-size: 0.9rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--espresso);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.9rem;
+            border: 1px solid #D1C9BF;
+            border-radius: 4px;
+            font-size: 0.95rem;
+            background-color: #FAF9F7;
+            color: var(--espresso);
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--gold);
+            background-color: var(--white);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            height: 110px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background-color: var(--espresso);
+            color: var(--white);
+            border: none;
+            padding: 1.1rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--gold);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--espresso);
+            color: var(--white);
+            text-align: center;
+            padding: 3rem 1.5rem;
+            margin-top: 5rem;
+        }
+
+        footer .footer-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        footer .footer-logo span {
+            color: var(--gold);
+        }
+
+        footer p {
+            opacity: 0.8;
+            font-size: 0.9rem;
+            margin-bottom: 0.4rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.3rem; }
+            .nav-container { flex-direction: column; gap: 1.2rem; }
+            .nav-links { gap: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Branding -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="brand-logo">
+                <div class="logo-title">Gusto <span>& Co.</span></div>
+                <div class="logo-subtitle">Catering para Eventos</div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#nosotros">Nosotros</a></li>
+                <li><a href="#productos">Oferta</a></li>
+                <li><a href="#cotizacion">Cotizar</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <h1>Gusto & Co.</h1>
+        <p>Experiencias gastronómicas y repostería artesanal para tus momentos más especiales.</p>
+        <a href="#cotizacion" class="btn-main">Hacer Pedido vía WhatsApp</a>
+    </section>
+
+    <!-- Sección Quiénes Somos -->
+    <section class="about-section" id="nosotros">
+        <h2 class="section-title">Quiénes Somos</h2>
+        <p>En <strong>Gusto & Co.</strong> nos apasiona transformar tus celebraciones en experiencias memorables. Somos un equipo dedicado al catering y la repostería artesanal, enfocado en combinar sabores exquisitos con una presentación elegante y cuidada al detalle.</p>
+        <p>Nos especializamos en la creación de mesas temáticas y productos elaborados a mano para todo tipo de eventos, garantizando siempre frescura, calidad superior y un servicio personalizado.</p>
+    </section>
+
+    <!-- Sección Productos y Servicios -->
+    <section class="products-section" id="productos">
+        <div class="products-container">
+            <div style="text-align: center;">
+                <h2 class="section-title">Lo Que Ofrecemos</h2>
+            </div>
+
+            <div class="products-grid">
+                <!-- Repostería Fina -->
+                <div class="product-card">
+                    <h3>Repostería & Dulces</h3>
+                    <ul class="product-list">
+                        <li>Pasteles personalizados</li>
+                        <li>Cupcakes decorados</li>
+                        <li>Pies de diferentes variedades</li>
+                        <li>Galletas decoradas</li>
+                        <li>Popcakes</li>
+                        <li>Bombas de chocolate</li>
+                    </ul>
+                </div>
+
+                <!-- Catering & Mesas -->
+                <div class="product-card">
+                    <h3>Catering para Eventos</h3>
+                    <ul class="product-list">
+                        <li>Mesas Dulces temáticas</li>
+                        <li>Mesas Saladas para eventos</li>
+                        <li>Montaje y presentación personalizada</li>
+                        <li>Atención para celebraciones grandes y pequeñas</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Info Section (Políticas de Pedido) -->
+    <section class="info-section">
+        <div class="info-card">
+            <h3>Pedidos Anticipados</h3>
+            <p>Recibimos todos nuestros pedidos con un mínimo de <strong>2 días de anticipación</strong> para asegurar insumos frescos y máxima calidad.</p>
+        </div>
+        <div class="info-card">
+            <h3>Eventos Especiales</h3>
+            <p>Para mesas dulces, saladas o eventos grandes, coordinamos previamente cada detalle para adaptarnos a tus requerimientos.</p>
+        </div>
+        <div class="info-card">
+            <h3>Atención Directa</h3>
+            <p>Atención personalizada a través de nuestra línea directa de WhatsApp: <strong>+591 69789989</strong>.</p>
+        </div>
+    </section>
+
+    <!-- Formulario de Cotización / Pedido -->
+    <section class="form-container" id="cotizacion">
+        <h2>Solicitar Cotización</h2>
+        <p class="subtitle">Completa el formulario y te enviaremos la propuesta personalizada por WhatsApp.</p>
+
+        <form id="orderForm">
+            <div class="form-group">
+                <label for="nombre">Nombre Completo *</label>
+                <input type="text" id="nombre" placeholder="Ej. Ana García" required>
+            </div>
+
+            <div class="form-group">
+                <label for="tipo">Tipo de Requerimiento *</label>
+                <select id="tipo" required>
+                    <option value="Pedido de Repostería (2 días de anticipación)">Pedido de Repostería (Mínimo 2 días de anticipación)</option>
+                    <option value="Mesa Dulce / Mesa Salada">Mesa Dulce / Mesa Salada (A coordinar)</option>
+                    <option value="Evento Grande Especial">Evento Grande Especial (A coordinar)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="fecha">Fecha Requerida del Evento *</label>
+                <input type="date" id="fecha" required>
+            </div>
+
+            <div class="form-group">
+                <label for="detalle">Productos o Detalles del Servicio *</label>
+                <textarea id="detalle" placeholder="Ej. Pastel de cumpleaños para 20 personas, galletas decoradas y mesa dulce..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit">Enviar Pedido por WhatsApp</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">Gusto <span>& Co.</span></div>
+        <p><strong>Catering para Eventos</strong></p>
+        <p>Teléfono de contacto: +591 69789989</p>
+        <p style="margin-top: 1rem; font-size: 0.8rem; opacity: 0.5;">&copy; 2026 Gusto & Co. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- Script de Integración con WhatsApp -->
+    <script>
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const telefono = "59169789989";
+            const nombre = document.getElementById('nombre').value;
+            const tipo = document.getElementById('tipo').value;
+            const fecha = document.getElementById('fecha').value;
+            const detalle = document.getElementById('detalle').value;
+
+            const mensaje = `Hola *Gusto & Co.*, quisiera cotizar un servicio:%0A%0A` +
+                            `*Cliente:* ${encodeURIComponent(nombre)}%0A` +
+                            `*Servicio:* ${encodeURIComponent(tipo)}%0A` +
+                            `*Fecha Requerida:* ${encodeURIComponent(fecha)}%0A` +
+                            `*Detalles:* ${encodeURIComponent(detalle)}`;
+
+            window.open(`https://wa.me/${telefono}?text=${mensaje}`, '_blank');
+        });
+    </script>
+</body>
+</html>
